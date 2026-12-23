@@ -1,126 +1,123 @@
-@use '../styles/variables' as *;
-
-.experience {
-  background: $bg;
-}
-
 .timeline {
-  position: relative;
-  padding-left: 36px;
-}
-
-.line {
-  position: absolute;
-  left: 4px;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: linear-gradient(to bottom, $accent, rgba(61,232,192,0.3), transparent);
-}
-
-.item {
-  position: relative;
-  margin-bottom: 60px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.dot {
-  position: absolute;
-  left: -40px;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid $bg;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .card {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 8px;
-  padding: 32px 36px;
-  box-shadow: var(--card-shadow);
-  transition: border-color 0.25s, box-shadow 0.25s;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  transition: $transition;
 
   &:hover {
-    border-color: var(--border-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
   }
 
   @media (max-width: $mobile) {
-    padding: 24px 20px;
+    padding: 18px;
   }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  @media (max-width: $tablet) {
+    flex-direction: column;
+  }
+}
+
+.roleGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.companyBadge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: $font-display;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.role {
+  font-family: $font-display;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+  margin-bottom: 2px;
 }
 
 .meta {
   display: flex;
-  align-items: center;
-  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.87rem;
+  color: var(--muted);
 }
 
 .company {
-  font-family: $font-mono;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 500;
+  color: var(--heading);
+  font-weight: 600;
 }
 
-.type {
-  font-family: $font-mono;
-  font-size: 0.65rem;
-  color: $muted;
-  background: $surface2;
-  border: 1px solid $border;
-  padding: 3px 10px;
-  border-radius: 100px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.period {
-  font-family: $font-mono;
-  font-size: 0.68rem;
-  color: $muted;
-  margin-left: auto;
-
-  @media (max-width: $mobile) {
-    margin-left: 0;
-  }
+.periodBadge {
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: var(--surface-alt);
+  color: var(--heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.role {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: $white;
-  margin-bottom: 20px;
-  letter-spacing: -0.01em;
+.typeBadge {
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .bullets {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 9px;
+  padding-left: 18px;
+  list-style: disc;
 
   li {
-    color: $muted;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    padding-left: 22px;
-    position: relative;
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--text);
 
-    &::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: $accent;
-      font-size: 0.8rem;
-      line-height: 1.7;
+    &::marker {
+      color: var(--accent);
     }
   }
 }

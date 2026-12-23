@@ -1,182 +1,224 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Volume2, VolumeX, Moon, Sun, Menu, X, Radio } from 'lucide-react';
-import { sfx } from '../utils/audio';
+import {
+  Home,
+  Briefcase,
+  FolderKanban,
+  Layers,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Copy,
+  Check,
+  Phone,
+  Moon,
+  Sun,
+} from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
+import { personal } from '../data/portfolio';
 import styles from './Navbar.module.scss';
 
-const links = [
-  { href: '#home', label: 'Mission' },
-  { href: '#about', label: 'Dossier' },
-  { href: '#skills', label: 'Ecosystem' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Dispatch' },
+const navItems = [
+  { id: 'overview', label: 'Overview', mobileLabel: 'Home', icon: Home },
+  { id: 'experience', label: 'Experience', mobileLabel: 'Work', icon: Briefcase },
+  { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: FolderKanban },
+  { id: 'skills', label: 'Skills', mobileLabel: 'Skills', icon: Layers },
+  { id: 'education', label: 'Education', mobileLabel: 'Study', icon: GraduationCap, hideMobile: true },
+  { id: 'contact', label: 'Contact', mobileLabel: 'Contact', icon: Mail },
 ];
 
-export default function Navbar({ onOpenCommandPalette, onToggleSound, isSoundMuted }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('home');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+export default function Navbar({ theme, onToggleTheme }) {
+  const [active, setActive] = useState('overview');
+  const [copied, setCopied] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 30);
       const sections = document.querySelectorAll('section[id]');
-      sections.forEach((s) => {
-        if (window.scrollY >= s.offsetTop - 150) setActive(s.id);
+      let current = 'overview';
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 160) {
+          current = section.id;
+        }
       });
+      setActive(current);
     };
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    sfx.click();
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const handleNavClick = () => {
-    sfx.click();
-    setMenuOpen(false);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(personal.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <motion.nav
-      className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-    >
-      <div className={styles.navContainer}>
-        {/* Brand Logo & Telemetry Indicator */}
-        <a href="#home" onClick={() => sfx.click()} className={styles.logo}>
-          <span className={styles.logoPrefix}>KAVI</span>
-          <span className={styles.logoDot}>.</span>
-          <span className={styles.logoSub}>SCADA // DEV</span>
+    <>
+      {/* Mobile Compact Top Header */}
+      <header className={styles.mobileTopBar}>
+        <a href="#overview" className={styles.mobileBrand}>
+          <span className={styles.miniAvatar}>
+            {!photoError ? (
+              <img
+                src="/profile.jpg"
+                alt={personal.name}
+                className={styles.avatarImg}
+                onError={() => setPhotoError(true)}
+              />
+            ) : (
+              'KK'
+            )}
+          </span>
+          <span className={styles.mobileBrandText}>
+            <strong>{personal.name}</strong>
+            <span>{personal.role}</span>
+          </span>
         </a>
-
-        {/* Center Desktop Navigation Links */}
-        <ul className={styles.links}>
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                onClick={() => sfx.click()}
-                className={active === l.href.slice(1) ? styles.active : ''}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Right Action Tools Cluster */}
-        <div className={styles.navActions}>
-          {/* Command Terminal Trigger Button */}
+        <div className={styles.mobileTopActions}>
           <button
-            onClick={() => {
-              sfx.click();
-              if (onOpenCommandPalette) onOpenCommandPalette();
-            }}
-            className={styles.cmdBtn}
-            title="Open Command HUD (Ctrl+K)"
+            type="button"
+            onClick={onToggleTheme}
+            className={styles.iconAction}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
-            <Terminal size={14} />
-            <span className={styles.cmdText}>CMD</span>
-            <kbd className={styles.kbd}>⌘K</kbd>
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
-
-          {/* Sound FX Toggle Button */}
-          <button
-            onClick={onToggleSound}
-            className={`${styles.iconBtn} ${!isSoundMuted ? styles.soundActive : ''}`}
-            title={isSoundMuted ? 'Unmute Audio FX' : 'Mute Audio FX'}
-          >
-            {isSoundMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-          </button>
-
-          {/* Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className={styles.iconBtn}
-            title={theme === 'dark' ? 'Switch to Day Light' : 'Switch to Cyber Dark'}
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-
-          {/* Direct CTA */}
-          <a
-            href="#contact"
-            onClick={() => sfx.click()}
-            className={styles.ctaBtn}
-          >
-            Deploy Me
+          <a href={`mailto:${personal.email}`} className={styles.mobileHireBtn}>
+            Email
           </a>
-
-          {/* Mobile Hamburger Toggle */}
-          <button
-            className={styles.hamburger}
-            onClick={() => {
-              sfx.click();
-              setMenuOpen(!menuOpen);
-            }}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Menu Dropdown */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className={styles.mobileMenu}
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.2 }}
-          >
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={handleNavClick}
-                className={active === l.href.slice(1) ? styles.mobileActive : ''}
-              >
-                {l.label}
-              </a>
-            ))}
-            <div className={styles.mobileTools}>
-              <button
-                onClick={() => {
-                  onToggleSound();
-                  setMenuOpen(false);
-                }}
-                className={styles.mobileToolBtn}
-              >
-                {isSoundMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                <span>{isSoundMuted ? 'Unmute Sound' : 'Mute Sound'}</span>
-              </button>
-              <button
-                onClick={() => {
-                  toggleTheme();
-                  setMenuOpen(false);
-                }}
-                className={styles.mobileToolBtn}
-              >
-                {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-                <span>{theme === 'dark' ? 'Light Mode' : 'Cyber Mode'}</span>
-              </button>
+      {/* Desktop Sticky Left Profile Rail */}
+      <aside className={styles.sidebar} aria-label="Profile and navigation">
+        <div className={styles.profileCard}>
+          <div className={styles.identity}>
+            <div className={styles.avatarWrap}>
+              <div className={styles.avatar}>
+                {!photoError ? (
+                  <img
+                    src="/profile.jpg"
+                    alt={personal.name}
+                    className={styles.avatarImg}
+                    onError={() => setPhotoError(true)}
+                  />
+                ) : (
+                  'KK'
+                )}
+              </div>
+              <span className={styles.statusIndicator} title="Open to work" />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+            <div>
+              <h2 className={styles.name}>{personal.name}</h2>
+              <p className={styles.role}>{personal.role}</p>
+              <p className={styles.location}>
+                <MapPin size={13} />
+                <span>Coimbatore, India</span>
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.statusPill}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            <span>Open to work · Full Stack Roles</span>
+          </div>
+
+          <div className={styles.primaryActions}>
+            <a href={`mailto:${personal.email}`} className={styles.emailBtn}>
+              <Mail size={15} />
+              <span>Email Me</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className={styles.copyBtn}
+              title="Copy email address"
+              aria-label="Copy email address"
+            >
+              {copied ? <Check size={15} className={styles.checkIcon} /> : <Copy size={15} />}
+            </button>
+          </div>
+
+          <nav className={styles.navList} aria-label="Section links">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`${styles.navLink} ${active === item.id ? styles.navActive : ''}`}
+                >
+                  <Icon size={16} />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className={styles.footerRow}>
+            <div className={styles.socials}>
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.iconAction}
+                aria-label="GitHub"
+                title="GitHub"
+              >
+                <GithubIcon size={16} />
+              </a>
+              <a
+                href={personal.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.iconAction}
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <LinkedinIcon size={16} />
+              </a>
+              <a
+                href={`tel:${personal.phoneHref}`}
+                className={styles.iconAction}
+                aria-label="Call"
+                title={personal.phone}
+              >
+                <Phone size={15} />
+              </a>
+            </div>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className={styles.themeBtn}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            >
+              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+              <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile Floating Bottom Navigation Bar */}
+      <nav className={styles.mobileBottomNav} aria-label="Mobile navigation">
+        {navItems
+          .filter((item) => !item.hideMobile)
+          .map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`${styles.bottomLink} ${active === item.id ? styles.bottomActive : ''}`}
+              >
+                <Icon size={18} />
+                <span>{item.mobileLabel}</span>
+              </a>
+            );
+          })}
+      </nav>
+    </>
   );
 }

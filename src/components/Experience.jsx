@@ -1,65 +1,55 @@
+import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { experience } from '../data/portfolio';
 import styles from './Experience.module.scss';
 
-function ExpItem({ item, index }) {
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
-  const colorMap = {
-    accent: 'var(--accent)',
-    accent2: 'var(--accent2)',
-  };
-  const color = colorMap[item.color];
-
-  return (
-    <motion.div
-      ref={ref}
-      className={styles.item}
-      initial={{ opacity: 0, x: -32 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
-    >
-      <div className={styles.dot} style={{ background: color, boxShadow: `0 0 0 3px ${color}22` }} />
-
-      <div className={styles.card}>
-        <div className={styles.meta}>
-          <span className={styles.company} style={{ color }}>{item.company}</span>
-          <span className={styles.type}>{item.type}</span>
-          <span className={styles.period}>{item.period}</span>
-        </div>
-
-        <h3 className={styles.role}>{item.role}</h3>
-
-        <ul className={styles.bullets}>
-          {item.bullets.map((b, i) => (
-            <li key={i}>{b}</li>
-          ))}
-        </ul>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Experience() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section className={`${styles.experience} section`} id="experience" ref={ref}>
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6 }}
-      >
-        <p className="section-label">03 — Experience</p>
-        <h2 className="section-title">
-          Work <em>history</em>
-        </h2>
-      </motion.div>
+    <section className="bento-section" id="experience" ref={ref}>
+      <div className="bento-heading-row">
+        <h2 className="bento-heading">Work Experience</h2>
+        <span className="bento-kicker">2024 – Present</span>
+      </div>
 
       <div className={styles.timeline}>
-        <div className={styles.line} />
-        {experience.map((item, i) => (
-          <ExpItem key={item.id} item={item} index={i} />
+        {experience.map((item, idx) => (
+          <motion.article
+            key={item.id}
+            className={styles.card}
+            initial={{ opacity: 0, y: 14 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.4, delay: idx * 0.08 }}
+          >
+            <div className={styles.header}>
+              <div className={styles.roleGroup}>
+                <div className={styles.companyBadge} aria-hidden="true">
+                  D4
+                </div>
+                <div>
+                  <h3 className={styles.role}>{item.role}</h3>
+                  <p className={styles.meta}>
+                    <span className={styles.company}>{item.company}</span>
+                    <span>·</span>
+                    <span>{item.location}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.badges}>
+                <span className={styles.periodBadge}>{item.period}</span>
+                <span className={styles.typeBadge}>{item.type}</span>
+              </div>
+            </div>
+
+            <ul className={styles.bullets}>
+              {item.bullets.map((bullet, i) => (
+                <li key={i}>{bullet}</li>
+              ))}
+            </ul>
+          </motion.article>
         ))}
       </div>
     </section>

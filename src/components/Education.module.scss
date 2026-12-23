@@ -1,69 +1,105 @@
-@use '../styles/variables' as *;
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
 
-.education {
-  background: $bg;
-  border-top: 1px solid $border;
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+  }
 }
 
-.list {
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.card {
+.certCard {
+  background: var(--amber-soft);
+  border-color: transparent;
+
+  .year {
+    background: var(--surface);
+    color: var(--amber);
+  }
+}
+
+.header {
   display: flex;
   align-items: center;
-  gap: 28px;
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 7px;
-  padding: 26px 32px;
-  box-shadow: var(--card-shadow);
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  gap: 10px;
 
-  &:hover {
-    border-color: var(--border-hover);
-    transform: translateX(6px);
+  h3 {
+    font-family: $font-display;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--heading);
+  }
+}
+
+.iconBox {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconAmber {
+  background: var(--surface);
+  color: var(--amber);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  &:not(:last-child) {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
 
   @media (max-width: $mobile) {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 20px 20px;
+    gap: 6px;
   }
+}
+
+.title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.35;
+}
+
+.org {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .year {
-  font-family: $font-mono;
-  font-size: 0.7rem;
-  color: $muted;
-  min-width: 100px;
-  letter-spacing: 0.06em;
-  flex-shrink: 0;
-}
-
-.divider {
-  width: 1px;
-  height: 36px;
-  background: $border;
-  flex-shrink: 0;
-
-  @media (max-width: $mobile) {
-    display: none;
-  }
-}
-
-.degree {
-  font-size: 1rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: $white;
-  margin-bottom: 5px;
-}
-
-.inst {
-  font-size: 0.85rem;
-  color: $muted;
-  font-family: $font-mono;
+  color: var(--muted);
+  background: var(--surface-alt);
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  white-space: nowrap;
 }

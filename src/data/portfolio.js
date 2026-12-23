@@ -1,36 +1,55 @@
 export const personal = {
   name: 'Kaviarasan K',
   role: 'Full Stack Developer',
-  stack: 'React.js · Node.js · WebSocket · MS SQL Server',
-  location: 'Coimbatore, India',
+  tagline: 'React.js · TypeScript · Node.js · Real-Time Dashboards',
+  headline: 'Full Stack Developer building scalable web apps & real-time dashboards.',
+  location: 'Coimbatore, Tamil Nadu, India',
   email: 'kavistc07@gmail.com',
   phone: '+91 86674 94136',
+  phoneHref: '+918667494136',
   linkedin: 'https://linkedin.com/in/kaviarasanccbp',
   github: 'https://github.com/kaviarasan231799',
+  website: 'https://kaviarasan.is-a.dev',
+  availability: 'Open to Full Stack Developer opportunities · Coimbatore / Remote',
   summary:
-    "Full Stack Developer with 2+ years of hands-on experience building real-time, high-availability web applications for industrial IoT environments. Currently at Dyna4cast Technologies, I architect monitoring systems that track live voltage, current, and temperature sensor data via WebSockets — helping factories reduce equipment downtime by 20%.",
+    'Full Stack Developer with 2.5+ years of experience building scalable production web applications using React.js, TypeScript, JavaScript, Node.js, Express.js, Python, and MS SQL Server. Specialized in real-time industrial IoT dashboards, WebSocket data streaming, RESTful API architecture, and reusable UI component libraries. Delivered monitoring systems that reduced equipment downtime by 20% for manufacturing and foundry clients, alongside full-stack ERP modules for manufacturing operations.',
+  shortSummary:
+    '2.5+ years of experience building production web applications, real-time industrial IoT dashboards, and manufacturing ERP systems with React.js, TypeScript, Node.js, and MS SQL Server.',
 };
+
+export const highlights = [
+  { value: '2.5+', label: 'Years Experience' },
+  { value: '20%', label: 'Downtime Reduced' },
+  { value: '7', label: 'ERP Modules Built' },
+  { value: '2', label: 'Live Production Apps' },
+];
 
 export const skills = [
   {
-    category: 'Frontend (Core Strength)',
-    color: 'accent',
-    items: ['React.js', 'JavaScript (ES6+)', 'TypeScript', 'HTML5 & CSS3', 'Bootstrap', 'WebSocket UI Integration'],
+    category: 'Frontend',
+    items: [
+      'React.js',
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'HTML5',
+      'CSS3',
+      'Bootstrap',
+      'Three.js',
+      'WebSocket',
+      'Responsive Design',
+    ],
   },
   {
-    category: 'Backend & Real-Time APIs',
-    color: 'accent2',
-    items: ['Node.js', 'Express.js', 'Java (Basic)', 'RESTful APIs', 'WebSocket Data Streaming'],
+    category: 'Backend & APIs',
+    items: ['Node.js', 'Express.js', 'Python', 'RESTful APIs'],
   },
   {
-    category: 'Database Architecture',
-    color: 'accent3',
-    items: ['MS SQL Server', 'MySQL', 'SQL', 'Query Optimization', 'Schema Design'],
+    category: 'Databases',
+    items: ['MS SQL Server', 'MySQL', 'SQL'],
   },
   {
     category: 'Tools & Cloud',
-    color: 'yellow',
-    items: ['Git & GitHub', 'Postman', 'Nginx', 'AWS EC2 (Basic)', 'Cloudinary'],
+    items: ['Git', 'GitHub', 'Postman', 'AWS EC2', 'Nginx', 'Cloudinary', 'Vercel'],
   },
 ];
 
@@ -42,13 +61,11 @@ export const experience = [
     period: 'Jun 2024 – Present',
     location: 'Coimbatore, India',
     type: 'Full-time',
-    color: 'accent',
     bullets: [
-      'Built real-time IoT dashboards using React.js with live WebSocket data streaming to monitor voltage, current, and temperature across industrial machinery.',
-      'Developed a library of reusable, responsive UI components with HTML5, CSS3, JavaScript, and Bootstrap ensuring cross-device compatibility.',
-      'Integrated RESTful APIs into React frontend for seamless communication between UI and backend microservices.',
-      'Implemented automated threshold breach alert systems for continuous sensor feeds to prevent costly machine failures.',
-      'Participated in Agile sprint planning, code reviews, and documentation to maintain a clean, production-grade codebase.',
+      'Built real-time IoT monitoring dashboards in React.js and TypeScript streaming live voltage, current, and temperature telemetry from industrial machines over WebSocket.',
+      'Implemented automated alert and threshold-breach notification logic, giving operators early warnings and helping reduce equipment downtime by 20%.',
+      'Developed and integrated RESTful APIs (Node.js, Express.js, Python, MS SQL Server) with the React.js frontend for reliable real-time data flow.',
+      'Deployed and maintained production apps on AWS EC2 with Nginx reverse proxy while participating in Agile sprint planning, code reviews, and technical documentation.',
     ],
   },
   {
@@ -58,11 +75,10 @@ export const experience = [
     period: 'Feb 2024 – May 2024',
     location: 'Coimbatore, India',
     type: 'Internship',
-    color: 'accent2',
     bullets: [
-      'Developed interactive IoT dashboard components using React.js for real-time sensor data visualization.',
-      'Enhanced frontend user experience through responsive design patterns and clean component architecture.',
-      'Supported REST API integration and executed database queries using MS SQL Server.',
+      'Developed interactive React.js dashboard components for real-time industrial sensor data visualization.',
+      'Applied responsive UI patterns and modular component architecture to improve usability across desktop and tablet screens.',
+      'Integrated RESTful APIs and wrote MS SQL Server queries to support live dashboard reporting.',
     ],
   },
 ];
@@ -70,99 +86,73 @@ export const experience = [
 export const projects = [
   {
     id: 1,
-    num: '01',
     title: 'Rapid3D',
     subtitle: '3D Printing Quotation Platform',
+    type: 'Production Web App',
     liveUrl: 'https://quote.rapid3d.co.in',
+    liveLabel: 'quote.rapid3d.co.in',
     githubUrl: 'https://github.com/kaviarasan231799',
     description:
-      'A high-performance web platform where users upload 3D models and receive instant quotations for 3D printing requirements. Features technology & material selection workflows with real-time cost calculation algorithms, dynamic 3D model visualization, automated PDF quotation generation, and Cloudinary storage.',
-    impact: '⚡ Instant 3D model quotation engine with dynamic pricing calculations & automated PDF generation',
-    tech: ['React.js', 'Node.js', 'Express.js', 'Three.js', 'MySQL', 'Cloudinary', 'PDF Generation'],
-    accent: '#00f0ff',
+      'Full-stack quotation platform for 3D printing services with an interactive Three.js 3D model viewer and automated parameter-based pricing.',
+    highlights: [
+      'Built an interactive Three.js 3D model viewer with automated parameter-based pricing calculations.',
+      'Designed Node.js and Express.js RESTful APIs to process quotation logic, manage technology/material workflows, and store records in MySQL.',
+      'Integrated Cloudinary 3D file storage and automated PDF quotation generation for instant customer download and sharing.',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'Three.js', 'MySQL', 'Cloudinary'],
   },
   {
     id: 2,
-    num: '02',
     title: 'Barani DRP',
     subtitle: 'Manufacturing ERP System',
-    liveUrl: null,
+    type: 'Production ERP App',
+    liveUrl: 'https://baranierp.vercel.app',
+    liveLabel: 'baranierp.vercel.app',
     githubUrl: 'https://github.com/kaviarasan231799/Bharani',
     description:
-      'A comprehensive manufacturing ERP solution built to streamline operations across inventory, production planning, stores, purchase orders, quality assurance, accounts, and reporting. Delivers responsive React interfaces, robust REST APIs, and optimized SQL data handling for stock and procurement workflows.',
-    impact: '⚡ Streamlined manufacturing operations & real-time visibility across 7+ core business modules',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MS SQL Server', 'REST APIs'],
-    accent: '#64ff82',
+      'Full-stack manufacturing ERP system covering core operations across inventory, production planning, stores, purchase, quality, accounts, and reporting.',
+    highlights: [
+      'Developed 7 core ERP modules (Inventory, Production Planning, Stores, Purchase, Quality, Accounts, and Reports) with responsive React.js interfaces.',
+      'Implemented Node.js/Express.js RESTful APIs and MS SQL Server queries for stock tracking, purchase orders, goods receipt, and production operations.',
+      'Standardized reusable UI components and client/server data validation to improve operational visibility and reduce input errors.',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MS SQL Server', 'RESTful APIs'],
   },
   {
     id: 3,
-    num: '03',
     title: "PSG & Sons' Charities",
-    subtitle: 'Metallurgy & Foundry Division (Client Project)',
+    subtitle: 'Metallurgy & Foundry Monitoring Dashboard',
+    type: 'Client Project',
     liveUrl: null,
-    githubUrl: 'https://github.com/kaviarasan231799',
+    liveLabel: null,
+    githubUrl: null,
     description:
-      'An IoT-enabled dashboard built to monitor spectrometer readings and raw material usage in real time. Integrated live IoT sensor feeds for temperature analysis and material consumption tracking to empower production managers.',
-    impact: '⚡ Improved operational efficiency & production monitoring accuracy across foundry division',
+      'Real-time monitoring dashboard developed for a metallurgy and foundry division to track spectrometer readings, temperature analysis, and raw material consumption.',
+    highlights: [
+      'Built real-time React.js monitoring views connected to live industrial sensor feeds for temperature and material tracking.',
+      'Integrated Node.js APIs and MS SQL Server queries to surface actionable operational data for production teams.',
+    ],
     tech: ['React.js', 'Node.js', 'MS SQL Server', 'IoT Sensors'],
-    accent: '#3de8c0',
-  },
-  {
-    id: 4,
-    num: '04',
-    title: 'Real-Time IoT Sensor Telemetry Suite',
-    subtitle: 'Open Source / Demo Project',
-    liveUrl: null,
-    githubUrl: 'https://github.com/kaviarasan231799',
-    description:
-      'Interactive multi-device simulator & live monitoring suite. Streams mock sensor data (voltage spikes, heat maps, vibration analysis) via Socket.io with dynamic charts and instant push notifications.',
-    impact: '⚡ Showcases end-to-end WebSocket architecture and real-time frontend charts',
-    tech: ['React.js', 'Express.js', 'Socket.io', 'Chart.js'],
-    accent: '#a78bfa',
-  },
-  {
-    id: 5,
-    num: '05',
-    title: 'Smart Predictive Maintenance Portal',
-    subtitle: 'Analytics & Reporting Application',
-    liveUrl: null,
-    githubUrl: 'https://github.com/kaviarasan231799',
-    description:
-      'Full-stack management portal providing historical machine uptime analytics, automated SQL reporting, shift maintenance logs, and exportable PDF audit summary reports.',
-    impact: '⚡ Demonstrates complex SQL query optimization, data aggregation, and report generation',
-    tech: ['React.js', 'Node.js', 'MS SQL Server', 'REST API'],
-    accent: '#bd93f9',
   },
 ];
 
 export const education = [
   {
-    year: '2022–2023',
-    degree: 'Industry Ready Certification — Full Stack Development',
-    institution: 'NxtWave Disruptive Technologies',
-  },
-  {
-    year: '2017–2019',
+    year: '2017 – 2019',
     degree: 'Master of Social Work (MSW)',
-    institution: 'NGM College, Pollachi · 66%',
+    institution: 'NGM College, Pollachi',
   },
   {
-    year: '2014–2017',
+    year: '2014 – 2017',
     degree: 'Bachelor of Computer Applications (BCA)',
-    institution: 'STC College, Pollachi · 60%',
+    institution: 'STC College, Pollachi',
   },
 ];
 
-export const stats = [
-  { num: '2+', label: 'Years Experience' },
-  { num: '5+', label: 'Projects Built' },
-  { num: '20%', label: 'Downtime Reduced' },
-  { num: '12+', label: 'Tech Stack Skills' },
+export const certifications = [
+  {
+    year: '2022 – 2023',
+    title: 'Industry Ready Certification in Full Stack Development',
+    issuer: 'NxtWave Disruptive Technologies',
+  },
 ];
-
-export const marqueeItems = [
-  'React.js', 'Node.js', 'Three.js', 'WebSocket', 'MS SQL Server', 'MySQL',
-  'Cloudinary', 'IoT Monitoring', 'REST APIs', 'Express.js', 'Real-Time Dashboards',
-  'Java', 'TypeScript', 'AWS EC2', 'Bootstrap', 'Nginx', 'Git & GitHub',
-];
-

@@ -1,31 +1,30 @@
-// Colors - mapped to CSS variables for light/dark mode support
+// Warm Editorial / Architectural Bento Design Tokens
 $bg: var(--bg);
 $surface: var(--surface);
-$surface2: var(--surface2);
+$surface-alt: var(--surface-alt);
 $border: var(--border);
-$border-hover: var(--border-hover);
+$border-strong: var(--border-strong);
+$heading: var(--heading);
 $text: var(--text);
 $muted: var(--muted);
-$white: var(--white);
 $accent: var(--accent);
-$accent2: var(--accent2);
-$accent3: var(--accent3);
-$yellow: var(--yellow);
+$accent-hover: var(--accent-hover);
+$accent-soft: var(--accent-soft);
+$accent-text: var(--accent-text);
+$amber: var(--amber);
+$amber-soft: var(--amber-soft);
 
-// Typography
-$font-display: 'Syne', sans-serif;
-$font-mono: 'DM Mono', monospace;
-$font-serif: 'Instrument Serif', serif;
+$font-display: 'Bricolage Grotesque', 'Inter', -apple-system, sans-serif;
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-// Spacing
-$section-padding: 110px 60px;
-$section-padding-mobile: 70px 24px;
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 22px;
+$radius-pill: 9999px;
 
-// Transitions
-$transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-$transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+$transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
 // Breakpoints
-$mobile: 768px;
-$tablet: 1024px;
-
+$desktop: 1024px;
+$tablet: 768px;
+$mobile: 560px;
