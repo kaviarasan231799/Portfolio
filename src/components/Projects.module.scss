@@ -206,6 +206,27 @@
   border-radius: $radius-pill;
 }
 
+.demoBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: $radius-sm;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+
+  strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+}
+
+.demoIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

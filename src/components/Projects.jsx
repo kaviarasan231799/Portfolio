@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ArrowUpRight, Box, Factory, Activity } from 'lucide-react';
+import { ArrowUpRight, Box, Factory, Activity, KeyRound } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { projects } from '../data/portfolio';
 import styles from './Projects.module.scss';
@@ -89,6 +89,16 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
+
+                {project.demoCredentials && (
+                  <div className={styles.demoBox}>
+                    <KeyRound size={14} className={styles.demoIcon} />
+                    <span>
+                      Demo Login: <strong>{project.demoCredentials.username}</strong> /{' '}
+                      <strong>{project.demoCredentials.password}</strong>
+                    </span>
+                  </div>
+                )}
 
                 {(project.liveUrl || project.githubUrl) && (
                   <div className={styles.actions}>

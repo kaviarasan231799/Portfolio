@@ -109,6 +109,7 @@ export const projects = [
     liveUrl: 'https://baranierp.vercel.app',
     liveLabel: 'baranierp.vercel.app',
     githubUrl: 'https://github.com/kaviarasan231799/Bharani',
+    demoCredentials: { username: 'admin', password: 'admin' },
     description:
       'Full-stack manufacturing ERP system covering core operations across inventory, production planning, stores, purchase, quality, accounts, and reporting.',
     highlights: [
